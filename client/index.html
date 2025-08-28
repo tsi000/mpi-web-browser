@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>MPI on Web Browser</title>
+    </head>
+    <body>
+        <!-- Server Information -->
+        <label>Server's URL:</label>
+        <input type="text" id="serverUrl" value="ws://localhost:8888">
+        <br>
+        <!-- Status Information -->
+        <label>Status:</label>
+        <input type="text" id="node" value="---" size="7" readonly>
+        <input type="text" id="isconnect" value="---" size="7" readonly>
+        <br>
+        <!-- Connection Section -->
+        <label>Slots:</label>
+        <input type="number" id="input" value="8">
+        <button id="connect">Connect</button>
+        <br>
+        <!-- Run MPI Section -->
+        <label>NP:</label>
+        <input type="number" id="process" value="8">
+        <label>Arg:</label>
+        <input type="number" id="arg" value="17">
+        <button id="run" disabled>Run</button>
+        <br>
+        <!-- Output Section -->
+        <p>Result:</p>
+        <textarea id="output" rows="20" cols="80"></textarea>
+
+        <script>
+            document.getElementById("connect").addEventListener('click', function() {
+                document.getElementById("connect").disabled = true;
+                var script = document.createElement('script');
+                script.src = "websocket.js";
+                document.body.appendChild(script);
+            });
+            document.getElementById("run").addEventListener('click', function() {
+                mpirun();//defined in websocket.js
+            });
+            console.log = function(message) {
+                var outputElement = document.getElementById('output');
+                outputElement.innerHTML += message + "\n";
+            };
+        </script>
+    </body>
+</html>

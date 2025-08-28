@@ -1,0 +1,3 @@
+emscripten(https://emscripten.org)ver 3.1.5
+
+ emcc (MPIプログラム.c) mpilib.c -o ./mpi.js -sPROXY_TO_PTHREAD -sALLOW_MEMORY_GROWTH -lwebsocket.js -pthread 
